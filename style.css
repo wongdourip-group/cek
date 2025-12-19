@@ -1,0 +1,330 @@
+:root {
+    /* Base Variables */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Light Theme (Cashier) */
+.theme-light {
+    --primary: #1ED760;
+    /* Fresh Green */
+    --primary-dark: #169c46;
+    --bg-color: #F4F6F8;
+    --card-bg: #FFFFFF;
+    --text-main: #2C3E50;
+    --text-muted: #95a5a6;
+    --border-color: #e0e0e0;
+    --sidebar-bg: #FFFFFF;
+    --sidebar-text: #2C3E50;
+    --sidebar-active-bg: #E8F5E9;
+    --sidebar-active-text: #1ED760;
+}
+
+/* Dark Theme (Admin/Owner) */
+.theme-dark {
+    --primary: #1ED760;
+    /* Neon Green Accent */
+    --primary-dark: #169c46;
+    --bg-color: #0D1B1E;
+    /* Charcoal */
+    --card-bg: #152226;
+    /* Slightly Lighter Charcoal */
+    --text-main: #FFFFFF;
+    --text-muted: #B0BEC5;
+    --border-color: #263238;
+    --sidebar-bg: #0A1416;
+    --sidebar-text: #B0BEC5;
+    --sidebar-active-bg: #1A2E33;
+    --sidebar-active-text: #1ED760;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Utilities */
+.hidden {
+    display: none !important;
+}
+
+.flex {
+    display: flex;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.gap-2 {
+    gap: 8px;
+}
+
+.gap-4 {
+    gap: 16px;
+}
+
+.p-4 {
+    padding: 16px;
+}
+
+.w-full {
+    width: 100%;
+}
+
+.h-full {
+    height: 100%;
+}
+
+/* Buttons */
+.btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    /* Green usually needs white or black depending on shade, 1ED760 is bright, let's stick to white or very dark */
+    color: #000;
+    /* Fresh green is bright, black text is legible */
+}
+
+.theme-dark .btn-primary {
+    color: #000;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.btn-outline:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.theme-dark .btn-outline:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* App Layout */
+#app {
+    height: 100vh;
+    display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    background-color: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    transition: all 0.3s;
+    border-right: 1px solid var(--border-color);
+}
+
+.sidebar-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-item {
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--sidebar-text);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.nav-item:hover {
+    background-color: rgba(128, 128, 128, 0.1);
+}
+
+.nav-item.active {
+    background-color: var(--sidebar-active-bg);
+    color: var(--sidebar-active-text);
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    background-color: var(--bg-color);
+}
+
+/* Cards */
+.card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.stat-card h3 {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.stat-card .value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+/* Inputs */
+input {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+/* Table */
+table {
+    color: var(--text-main);
+}
+
+th {
+    color: var(--text-muted);
+}
+
+/* Receipt Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.receipt-modal {
+    background-color: white;
+    padding: 24px;
+    border-radius: 8px;
+    width: 320px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    color: black;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.receipt-header {
+    text-align: center;
+    margin-bottom: 16px;
+    border-bottom: 1px dashed #000;
+    padding-bottom: 12px;
+}
+
+.receipt-items {
+    margin-bottom: 16px;
+}
+
+.receipt-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+}
+
+.receipt-footer {
+    border-top: 1px dashed #000;
+    padding-top: 12px;
+    text-align: center;
+}
+
+/* Print Styles */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    .modal-overlay,
+    .receipt-modal,
+    .receipt-modal * {
+        visibility: visible;
+        background-color: white !important;
+        color: black !important;
+    }
+
+    .modal-overlay {
+        position: absolute;
+        left: 0;
+        top: 0;
+    }
+
+    .receipt-modal {
+        box-shadow: none;
+        width: 100%;
+        border: none;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}
